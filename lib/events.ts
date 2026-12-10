@@ -18,7 +18,8 @@ export type NextEvent = {
   title: string;
   /** ISO 8601 with offset — what schema.org wants, and unambiguous across DST. */
   start: string;
-  end: string;
+  /** Omit when the listing gives no end ("6 PM onwards"); never guess one. */
+  end?: string;
   /** Human labels, kept next to the ISO values so nobody has to derive them. */
   dateLabel: string;
   timeLabel: string;
@@ -40,31 +41,44 @@ export type NextEvent = {
   /** Responsive set for the card. Optional: without it the card shows the shader. */
   art?: EventArt;
   free: boolean;
+  /**
+   * Set when another group runs the event and UX Den is a partner. Becomes the
+   * Event organizer and swaps the card's Luma wording for `cta`/`linkSite`.
+   */
+  organizer?: { name: string; url: string };
+  /** Card call to action. Defaults to the Luma RSVP wording. */
+  cta?: string;
+  /** Where `href` lands, for the card's accessible name. Defaults to "Luma". */
+  linkSite?: string;
 };
 
 export const nextEvent: NextEvent | null = {
-  title: "Portfolio Review Session",
-  // 5:30 PM local, per the poster. December is PST, so the offset is -08:00.
-  start: "2026-12-08T17:30:00-08:00",
-  end: "2026-12-08T19:30:00-08:00",
-  dateLabel: "Tue, Dec 8",
-  timeLabel: "5:30 \u2013 7:30 PM",
-  venue: "Northeastern University Vancouver",
+  title: "Holiday Social for Creatives",
+  // Doors at 6 PM PST; Creative Pulse lists no end time, so there is none here.
+  start: "2026-12-17T18:00:00-08:00",
+  dateLabel: "Thu, Dec 17",
+  timeLabel: "6 PM onwards",
+  venue: "The Portside Pub",
   address: {
-    streetAddress: "410 W Georgia St #1400",
+    streetAddress: "7 Alexander St",
     addressLocality: "Vancouver",
     addressRegion: "BC",
-    postalCode: "V6B 1Z3",
+    postalCode: "V6A 1E9",
     addressCountry: "CA",
   },
   blurb:
-    "Three minutes per portfolio, with live feedback from Abhishek Das, senior experience designer at EA, and Olena Pikulina, talent team lead at Navacord.",
+    "We're joining Creative Pulse and six other creative communities for their holiday social in Gastown. Bring warm clothes or new socks for the clothing drive, and ID: it's 19+.",
   description:
-    "A portfolio review session for Vancouver designers. Three minutes per portfolio, with real-time feedback from hiring managers and senior designers on whether your UX or product design work answers the questions they actually ask. This session's reviewers are Abhishek Das, a senior experience designer at EA, and Olena Pikulina, who leads the talent team at Navacord, so each portfolio is read from both the design and the hiring side. Hosted with the Information Design & Data Visualization program at Northeastern University Vancouver.",
-  href: "https://luma.com/tgox4j9u",
-  image: "/events/portfolio-review-dec-v2.jpg",
-  art: { name: "portfolio-review-dec-v2", widths: [600, 900, 1080], width: 1080, height: 1080 },
-  free: true,
+    "Creative Pulse's annual Holiday Social for commercial creatives in Vancouver, with partner communities UX Den, Vancouver Marketing Hub, Type Brigade, DesCan Vancouver, DEBRIEF CAFE, CAPIC Vancouver and Vancouver Mograph. Doors open at 6 PM at The Portside Pub in Gastown. There's gingerbread making and a drive collecting warm clothing and new socks for people experiencing homelessness. Attendees must be 19+ and bring valid government-issued ID. Tickets are sold through Creative Pulse.",
+  href: "https://creativepulse.co/vancouver-industry-social/",
+  image: "/events/holiday-social-2026.jpg",
+  // The crowd half of Creative Pulse's poster; the card is square and the
+  // poster is 2:1 with its text on the right, so a centre crop would split it.
+  art: { name: "holiday-social-2026", widths: [600, 900], width: 900, height: 900 },
+  free: false,
+  organizer: { name: "Creative Pulse", url: "https://creativepulse.co/" },
+  cta: "Tickets via Creative Pulse",
+  linkSite: "Creative Pulse",
 };
 
 /**

@@ -21,6 +21,19 @@ import { artSrcSet, nextEvent, nextEventHint } from "../lib/events";
 const pastEvents = [
   {
     index: "01",
+    title: "Portfolio Review Session",
+    shortTitle: "Portfolio Review Session",
+    date: "December 8",
+    location: "Northeastern University Vancouver",
+    summary:
+      "Three minutes per portfolio, with live feedback from Abhishek Das of EA and Olena Pikulina of Navacord.",
+    href: "https://luma.com/tgox4j9u",
+    art: { name: "portfolio-review-dec-live", widths: [600, 900, 1200], width: 1200, height: 675 },
+    colors: ["#120d0e", "#65d8cf", "#dd4b96", "#ddea56"],
+    className: "event-row-cool",
+  },
+  {
+    index: "02",
     title: "I'm a Designer, Ask me Anything",
     shortTitle: "I'm a Designer, Ask me Anything",
     date: "October 28",
@@ -33,7 +46,7 @@ const pastEvents = [
     className: "event-row-cool",
   },
   {
-    index: "02",
+    index: "03",
     title: "Coffee, Collab, and \u2018Countability",
     shortTitle: "Coffee, Collab & \u2018Countability",
     date: "September 28",
@@ -46,7 +59,7 @@ const pastEvents = [
     className: "event-row-cool",
   },
   {
-    index: "03",
+    index: "04",
     title: "Portfolio Review Session",
     shortTitle: "Portfolio Review Session",
     date: "August 26",
@@ -59,7 +72,7 @@ const pastEvents = [
     className: "event-row-warm",
   },
   {
-    index: "04",
+    index: "05",
     title: "Geek-Out Session: An Improv Night for Designers",
     shortTitle: "Geek-Out Session",
     date: "June 23",
@@ -72,7 +85,7 @@ const pastEvents = [
     className: "event-row-cool",
   },
   {
-    index: "05",
+    index: "06",
     title: "The Side-Hustle Blueprint for Designers",
     shortTitle: "Side-Hustle Blueprint",
     date: "May 30",
@@ -574,7 +587,7 @@ export function HomePage() {
               href={nextEvent.href}
               target="_blank"
               rel="noreferrer"
-              aria-label={`${nextEvent.title} on Luma`}
+              aria-label={`${nextEvent.title} on ${nextEvent.linkSite ?? "Luma"}`}
             >
               <div className="next-event-media">
                 {nextEvent.art ? (
@@ -612,7 +625,7 @@ export function HomePage() {
                   {nextEvent.venue}, {nextEvent.address.addressLocality}
                 </p>
                 <span className="next-event-open">
-                  {nextEvent.free ? "Free — RSVP on Luma" : "RSVP on Luma"}{" "}
+                  {nextEvent.cta ?? (nextEvent.free ? "Free — RSVP on Luma" : "RSVP on Luma")}{" "}
                   <span aria-hidden="true">↗</span>
                 </span>
               </div>

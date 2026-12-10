@@ -95,7 +95,10 @@ export const eventSchema = nextEvent
         name: nextEvent.venue,
         address: { "@type": "PostalAddress", ...nextEvent.address },
       },
-      organizer: { "@type": "Organization", name: SITE_NAME, url: SITE_ORIGIN },
+      organizer: {
+        "@type": "Organization",
+        ...(nextEvent.organizer ?? { name: SITE_NAME, url: SITE_ORIGIN }),
+      },
       offers: {
         "@type": "Offer",
         url: nextEvent.href,
