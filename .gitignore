@@ -45,3 +45,6 @@ next-env.d.ts
 /data/
 !.env.example
 tsconfig.tsbuildinfo
+
+# private knowledge base (its own git repo; never commit it here)
+/knowledge/
